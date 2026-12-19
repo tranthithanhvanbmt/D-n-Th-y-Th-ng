@@ -1,3 +1,16 @@
+# D-n-Th-y-Th-ng
+
+## Hệ thống Nhận diện Biển báo Giao thông & Cảnh báo Luật (DT10)
+
+Dự án **DT10** hoàn chỉnh từ Phase 3 đến Phase 10, tích hợp nhận diện 43 lớp biển báo **GTSRB43** (tách biệt hoàn toàn với hệ thống **Legacy58** gốc) cùng mô phỏng suy giảm chất lượng ảnh (Blur / Low Light / Noise) và tra cứu ánh xạ pháp luật giao thông Việt Nam có kiểm chứng.
+
+- **Mô hình GTSRB43:** Deep CNN (mặc định, Official Test `97.09%` Accuracy / `95.67%` F1-macro), HOG + LinearSVC (`92.86%` / `92.18%`), MobileNetV2 — Thử nghiệm (`58.22%` / `47.41%`).
+- **Báo cáo tổng kết & bàn giao:** [PHASE10_FINAL_EVALUATION_REPORT.md](./PHASE10_FINAL_EVALUATION_REPORT.md) · [FINAL_HANDOVER_CHECKLIST.md](./FINAL_HANDOVER_CHECKLIST.md) · [PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md](./PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md) · [PHASE8_ROBUSTNESS_REPORT.md](./PHASE8_ROBUSTNESS_REPORT.md).
+- **Chạy ứng dụng Streamlit:** `streamlit run app.py` (bao gồm trang gốc Legacy58 và trang đa mô hình `pages/1_GTSRB43_DT10.py`).
+- **Chạy bộ kiểm thử (46 tests, Phase 3–10):** `python -m unittest discover -s tests -p "test_*.py" -v`.
+
+---
+
 # Traffic Sign Recognition App
 
 A Streamlit web application that classifies uploaded traffic sign images using a trained Keras model.
