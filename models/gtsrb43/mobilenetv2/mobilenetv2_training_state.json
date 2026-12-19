@@ -1,0 +1,11 @@
+{
+  "stage": "complete",
+  "stage_completed_epochs": 8,
+  "head_epochs_target": 10,
+  "fine_tune_epochs_target": 8,
+  "created_at_utc": "2026-12-19T03:29:27.264296+00:00",
+  "seed": 42,
+  "updated_at_utc": "2026-12-19T04:07:07.304203+00:00",
+  "fine_tuning_started_at_utc": "2026-12-19T03:48:02.416766+00:00",
+  "completed_at_utc": "2026-12-19T04:07:07.323244+00:00"
+}

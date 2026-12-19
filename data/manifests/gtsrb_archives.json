@@ -1,0 +1,38 @@
+{
+  "dataset_id": "gtsrb43",
+  "source_page": "https://benchmark.ini.rub.de/gtsrb_dataset.html",
+  "archive_page": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html",
+  "hash_note": "SHA-256 was computed locally; it is not an official publisher checksum. File time is local metadata, not proof of retrieval time.",
+  "archives": [
+    {
+      "filename": "GTSRB_Final_Training_Images.zip",
+      "source_url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB_Final_Training_Images.zip",
+      "bytes": 276294756,
+      "sha256": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c",
+      "local_file_modified_utc": "2026-12-18T11:16:52.040766+00:00",
+      "zip_crc_checked": true,
+      "uncompressed_bytes": 367725473,
+      "files": 39253
+    },
+    {
+      "filename": "GTSRB_Final_Test_Images.zip",
+      "source_url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB_Final_Test_Images.zip",
+      "bytes": 88978620,
+      "sha256": "48ba6fab7e877eb64eaf8de99035b0aaecfbc279bee23e35deca4ac1d0a837fa",
+      "local_file_modified_utc": "2026-12-18T11:01:43.900174+00:00",
+      "zip_crc_checked": true,
+      "uncompressed_bytes": 118918880,
+      "files": 12632
+    },
+    {
+      "filename": "GTSRB_Final_Test_GT.zip",
+      "source_url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB_Final_Test_GT.zip",
+      "bytes": 99620,
+      "sha256": "f94e5a7614d75845c74c04ddb26b8796b9e483f43541dd95dd5b726504e16d6d",
+      "local_file_modified_utc": "2026-12-17T17:18:47.275798+00:00",
+      "zip_crc_checked": true,
+      "uncompressed_bytes": 377382,
+      "files": 1
+    }
+  ]
+}

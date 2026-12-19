@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Dataset gốc & ảnh mẫu GTSRB không phân phối lại
+data/raw/
+data/raw/gtsrb/
+datasets/
+GTSRB/
+reports/figures/gtsrb_sample_images.png
+
+# File tạm
+*.tmp
+*.log

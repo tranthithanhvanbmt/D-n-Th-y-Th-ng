@@ -88,3 +88,11 @@ This app can be deployed on Streamlit Community Cloud.
 ## Author
 
 Built by [Farhan Segujja](https://github.com/Al-Farhan-Seg).
+
+## DT10 — GTSRB data and citation
+
+The original app and its 58-class model remain separate from the GTSRB 43-class dataset used for DT10 data analysis. Raw GTSRB images are kept locally under `data/raw/gtsrb/` and are not redistributed or committed to Git. The local sample-image grid is also excluded from Git.
+
+Dataset source: [GTSRB benchmark](https://benchmark.ini.rub.de/gtsrb_dataset.html) and its [official archive](https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html). The source statement supplied by the user, its verification limits, and the unconfirmed redistribution rights are documented in [DATA_SOURCE_REVIEW.md](./reports/DATA_SOURCE_REVIEW.md). No named license is assigned to the images.
+
+Please cite: Johannes Stallkamp, Marc Schlipsing, Jan Salmen, and Christian Igel. “The German Traffic Sign Recognition Benchmark: A multi-class classification competition.” *IEEE International Joint Conference on Neural Networks*, pp. 1453–1460, 2011.

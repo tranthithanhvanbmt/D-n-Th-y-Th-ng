@@ -1,0 +1,146 @@
+{
+  "created_at_utc": "2026-12-19T06:31:04.837592+00:00",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpu_count": 16,
+    "ram_total_gb": 15.710990905761719,
+    "ram_available_gb": 4.378929138183594,
+    "tensorflow_gpu_devices": [],
+    "library_versions": {
+      "python": "3.12.10",
+      "tensorflow": "2.22.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit_learn": "1.10.0",
+      "scikit_image": "0.26.0",
+      "pillow": "13.0.0",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "timing_protocol": {
+    "model_load_timed_separately": true,
+    "warmup_excluded_from_inference_timing": true,
+    "batch_includes_disk_read_and_preprocessing_separately": true,
+    "single_image_samples": 150,
+    "single_image_warmup_runs": 5,
+    "device": "CPU-only (TensorFlow GPU devices: [])"
+  },
+  "models": {
+    "hog_svm": {
+      "display_name": "HOG + LinearSVC (Phase 4)",
+      "checkpoint_path": "D:/xamp/KTHP_Thang/traffic-sign-recognition-app/models/gtsrb43/hog_svm/hog_svm_bundle.joblib",
+      "checkpoint_sha256": "95fa1aa682e011af9c44a57c17be5a20bfc6cbeb41c600a899ae449cdb3ec22a",
+      "checkpoint_bytes": 610147,
+      "model_load_seconds": 0.002531900001486065,
+      "batch_official_test": {
+        "samples": 12630,
+        "batch_size": 128,
+        "batches": 99,
+        "includes_disk_read_and_preprocessing": true,
+        "includes_model_load_time": false,
+        "preprocessing_total_seconds": 122.13756099998864,
+        "inference_total_seconds": 0.1682738999807043,
+        "end_to_end_total_seconds": 122.30583489996934,
+        "preprocessing_ms_per_image": 9.670432383213669,
+        "inference_ms_per_image": 0.013323349167118314,
+        "end_to_end_ms_per_image": 9.683755732380787,
+        "inference_images_per_second": 75056.20302048186,
+        "end_to_end_images_per_second": 103.26571917300379
+      },
+      "single_image_after_warmup": {
+        "model_id": "hog_svm",
+        "samples": 150,
+        "warmup_runs": 5,
+        "preprocessing_mean_seconds": 0.0013186073333781678,
+        "preprocessing_median_seconds": 0.0011645499980659224,
+        "preprocessing_p95_seconds": 0.00200160999847867,
+        "inference_mean_seconds": 0.00020664333327052493,
+        "inference_median_seconds": 0.00017054999989341013,
+        "inference_p95_seconds": 0.0003892549992087879,
+        "end_to_end_mean_seconds": 0.0015252506666486928,
+        "end_to_end_median_seconds": 0.0013478999990184093,
+        "end_to_end_p95_seconds": 0.002328560001296864,
+        "inference_images_per_second": 4839.256046508215,
+        "end_to_end_images_per_second": 655.6299379938757
+      }
+    },
+    "deep_cnn": {
+      "display_name": "Deep CNN (Phase 5)",
+      "checkpoint_path": "D:/xamp/KTHP_Thang/traffic-sign-recognition-app/models/gtsrb43/deep_cnn/deep_cnn_best.keras",
+      "checkpoint_sha256": "a982acf75ec2b52559cfd7816ca5b52ef0449012843d4e971307f32f8b1c1db8",
+      "checkpoint_bytes": 11001582,
+      "model_load_seconds": 0.4038611999967543,
+      "batch_official_test": {
+        "samples": 12630,
+        "batch_size": 64,
+        "batches": 198,
+        "includes_disk_read_and_preprocessing": true,
+        "includes_model_load_time": false,
+        "preprocessing_total_seconds": 6.01693210000667,
+        "inference_total_seconds": 23.049853700013045,
+        "end_to_end_total_seconds": 29.066785800019716,
+        "preprocessing_ms_per_image": 0.4764000079181845,
+        "inference_ms_per_image": 1.8250082106106924,
+        "end_to_end_ms_per_image": 2.3014082185288767,
+        "inference_images_per_second": 547.9427403043713,
+        "end_to_end_images_per_second": 434.5165677035895
+      },
+      "single_image_after_warmup": {
+        "model_id": "deep_cnn",
+        "samples": 150,
+        "warmup_runs": 5,
+        "preprocessing_mean_seconds": 0.0007806986667371045,
+        "preprocessing_median_seconds": 0.0007125000011001248,
+        "preprocessing_p95_seconds": 0.0011840949993711543,
+        "inference_mean_seconds": 0.8403167266665938,
+        "inference_median_seconds": 0.8257179000011092,
+        "inference_p95_seconds": 0.9339346549997571,
+        "end_to_end_mean_seconds": 0.841097425333331,
+        "end_to_end_median_seconds": 0.8263794499998767,
+        "end_to_end_p95_seconds": 0.9351773200007301,
+        "inference_images_per_second": 1.1900274840021867,
+        "end_to_end_images_per_second": 1.188922911758641
+      }
+    },
+    "mobilenetv2": {
+      "display_name": "MobileNetV2 (Phase 6 — Experimental)",
+      "checkpoint_path": "D:/xamp/KTHP_Thang/traffic-sign-recognition-app/models/gtsrb43/mobilenetv2/mobilenetv2_best.keras",
+      "checkpoint_sha256": "92032817e99ce1e6e87e54a37e1f3462e8d38712770a423bac17685c56e49eb3",
+      "checkpoint_bytes": 23770182,
+      "model_load_seconds": 1.990915700000187,
+      "batch_official_test": {
+        "samples": 12630,
+        "batch_size": 32,
+        "batches": 395,
+        "includes_disk_read_and_preprocessing": true,
+        "includes_model_load_time": false,
+        "preprocessing_total_seconds": 5.061711499991361,
+        "inference_total_seconds": 62.5476863000149,
+        "end_to_end_total_seconds": 67.60939780000626,
+        "preprocessing_ms_per_image": 0.4007689231980492,
+        "inference_ms_per_image": 4.952310870943381,
+        "end_to_end_ms_per_image": 5.35307979414143,
+        "inference_images_per_second": 201.92593438899098,
+        "end_to_end_images_per_second": 186.80834929724563
+      },
+      "single_image_after_warmup": {
+        "model_id": "mobilenetv2",
+        "samples": 150,
+        "warmup_runs": 5,
+        "preprocessing_mean_seconds": 0.000708811333339933,
+        "preprocessing_median_seconds": 0.0006613000005017966,
+        "preprocessing_p95_seconds": 0.001004504999400524,
+        "inference_mean_seconds": 0.21925667333341456,
+        "inference_median_seconds": 0.21350875000280212,
+        "inference_p95_seconds": 0.2717338249987733,
+        "end_to_end_mean_seconds": 0.2199654846667545,
+        "end_to_end_median_seconds": 0.21418714999890653,
+        "end_to_end_p95_seconds": 0.27244645000009765,
+        "inference_images_per_second": 4.560864601276429,
+        "end_to_end_images_per_second": 4.5461677840729875
+      }
+    }
+  }
+}
