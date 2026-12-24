@@ -8,7 +8,7 @@ import tensorflow as tf
 from PIL import Image
 
 st.set_page_config(
-    page_title="Traffic Sign Recognition",
+    page_title="Nhận diện Biển báo Giao thông — DT10",
     page_icon="🚦",
     layout="centered"
 )
@@ -37,25 +37,25 @@ def preprocess_image(image: Image.Image) -> np.ndarray:
     image_array = np.expand_dims(image_array, axis=0)
     return image_array
 
-st.title("🚦 Traffic Sign Recognition")
+st.title("🚦 Nhận diện Biển báo Giao thông")
 st.write(
-    "Upload a traffic sign image and the trained CNN model will predict the most likely class."
+    "Tải lên một ảnh biển báo giao thông để mô hình CNN đã huấn luyện dự đoán lớp biển báo phù hợp nhất."
 )
 
 labels_df = load_labels()
 model = load_model()
 
 uploaded_file = st.file_uploader(
-    "Upload a traffic sign image",
+    "Tải lên ảnh biển báo giao thông",
     type=["png", "jpg", "jpeg"]
 )
 
 if uploaded_file is not None:
     image = Image.open(uploaded_file)
-    st.image(image, caption="Uploaded image", use_container_width=True)
+    st.image(image, caption="Ảnh đã tải lên", use_container_width=True)
 
-    if st.button("Predict"):
-        with st.spinner("Running inference..."):
+    if st.button("Nhận diện biển báo"):
+        with st.spinner("Đang chạy nhận diện..."):
             input_tensor = preprocess_image(image)
             predictions = model.predict(input_tensor, verbose=0)[0]
             top_indices = np.argsort(predictions)[::-1][:3]
@@ -65,34 +65,34 @@ if uploaded_file is not None:
         predicted_label = labels_df.loc[labels_df["ClassId"] == predicted_class_id, "Name"].iloc[0]
         confidence = float(predictions[predicted_index])
 
-        st.success(f"Prediction: {predicted_label}")
-        st.metric("Confidence", f"{confidence:.2%}")
+        st.success(f"Kết quả dự đoán: {predicted_label}")
+        st.metric("Độ tin cậy", f"{confidence:.2%}")
 
-        st.subheader("Top 3 predictions")
+        st.subheader("Top 3 dự đoán cao nhất")
         top_rows = []
         for idx in top_indices:
             class_id = int(CLASS_NUMBERS[idx])
             class_name = labels_df.loc[labels_df["ClassId"] == class_id, "Name"].iloc[0]
             top_rows.append({
-                "Class ID": class_id,
-                "Label": class_name,
-                "Confidence": f"{float(predictions[idx]):.2%}"
+                "Mã lớp (Class ID)": class_id,
+                "Tên biển báo": class_name,
+                "Độ tin cậy": f"{float(predictions[idx]):.2%}"
             })
 
         st.table(pd.DataFrame(top_rows))
 
-with st.expander("Model details"):
-    st.write("Model file:", str(MODEL_PATH))
-    st.write("Input image size:", f"{IMG_SIZE[0]} x {IMG_SIZE[1]}")
-    st.write("Number of classes:", int(labels_df.shape[0]))
+with st.expander("Thông tin chi tiết mô hình"):
+    st.write("Tệp mô hình:", str(MODEL_PATH))
+    st.write("Kích thước ảnh đầu vào:", f"{IMG_SIZE[0]} x {IMG_SIZE[1]} px")
+    st.write("Số lớp nhận diện:", int(labels_df.shape[0]))
     st.write(
-        "Note: the model already includes a Rescaling layer, so uploaded images are resized but not manually divided by 255 in the app."
+        "Lưu ý: Mô hình đã tích hợp sẵn lớp Rescaling, nên ảnh tải lên chỉ cần thay đổi kích thước mà không cần chia thủ công cho 255 trong ứng dụng."
     )
 
 
-st.markdown("**Developed by IUIU CS Group 3:**")
+st.markdown("**Phát triển bởi Nhóm 3 — Dự án DT10:**")
 st.markdown("""
-- Farhan Segujja (224-0631-29800)
-- Bugembe Mahad (224-0631-28843)
-- Nanyunja Rahma (224-0631-29802)
+- Nguyễn Hùng Ái
+- Đỗ Lâm Nhật Bình
+- Trương Kỳ Gia Bảo
 """)

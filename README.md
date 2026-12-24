@@ -1,111 +1,147 @@
-# D-n-Th-y-Th-ng
+# Hệ thống Nhận diện Biển báo Giao thông & Cảnh báo Luật (DT10)
 
-## Hệ thống Nhận diện Biển báo Giao thông & Cảnh báo Luật (DT10)
-
-Dự án **DT10** hoàn chỉnh từ Phase 3 đến Phase 10, tích hợp nhận diện 43 lớp biển báo **GTSRB43** (tách biệt hoàn toàn với hệ thống **Legacy58** gốc) cùng mô phỏng suy giảm chất lượng ảnh (Blur / Low Light / Noise) và tra cứu ánh xạ pháp luật giao thông Việt Nam có kiểm chứng.
-
-- **Mô hình GTSRB43:** Deep CNN (mặc định, Official Test `97.09%` Accuracy / `95.67%` F1-macro), HOG + LinearSVC (`92.86%` / `92.18%`), MobileNetV2 — Thử nghiệm (`58.22%` / `47.41%`).
-- **Báo cáo tổng kết & bàn giao:** [PHASE10_FINAL_EVALUATION_REPORT.md](./PHASE10_FINAL_EVALUATION_REPORT.md) · [FINAL_HANDOVER_CHECKLIST.md](./FINAL_HANDOVER_CHECKLIST.md) · [PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md](./PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md) · [PHASE8_ROBUSTNESS_REPORT.md](./PHASE8_ROBUSTNESS_REPORT.md).
-- **Chạy ứng dụng Streamlit:** `streamlit run app.py` (bao gồm trang gốc Legacy58 và trang đa mô hình `pages/1_GTSRB43_DT10.py`).
-- **Chạy bộ kiểm thử (46 tests, Phase 3–10):** `python -m unittest discover -s tests -p "test_*.py" -v`.
+> **Kho lưu trữ:** `D-n-Th-y-Th-ng` (`https://github.com/tranthithanhvanbmt/D-n-Th-y-Th-ng.git`)  
+> **Nhóm thực hiện — Nhóm 3 (Dự án DT10):**
+> - **Nguyễn Hùng Ái**
+> - **Đỗ Lâm Nhật Bình**
+> - **Trương Kỳ Gia Bảo**
 
 ---
 
-# Traffic Sign Recognition App
+## 1. Giới thiệu tổng quan
 
-A Streamlit web application that classifies uploaded traffic sign images using a trained Keras model.
+Dự án **DT10** là ứng dụng web xây dựng bằng **Streamlit** phục vụ nhận diện ảnh biển báo giao thông và tra cứu thông tin quy định pháp luật giao thông Việt Nam tương ứng. Dự án hoàn thiện đầy đủ từ **Giai đoạn 1 đến Giai đoạn 10 (Phase 1–10)** với hai phân hệ chạy độc lập, **tuyệt đối không trộn lẫn mô hình hay bảng nhãn**:
 
-## Overview
+1. **Phân hệ Legacy58 (trang chính `app.py`):** Ứng dụng nhận diện biển báo **58 lớp** gốc (kích thước ảnh đầu vào `224 × 224`, sử dụng `best_traffic_sign_model.keras` và `labels.csv`), đã được Việt hóa hoàn toàn giao diện và bảo toàn nguyên vẹn logic suy luận.
+2. **Phân hệ GTSRB43 — DT10 (trang `pages/1_GTSRB43_DT10.py`):** Hệ thống nhận diện **43 lớp** biển báo (`class_id` `0–42`) huấn luyện và kiểm chứng khoa học trên tập dữ liệu **GTSRB** (đã khử rò rỉ theo track vật lý và đối chiếu trùng lặp SHA-256), tích hợp:
+   - **3 mô hình độc lập:** Deep CNN (mặc định), HOG + LinearSVC, và MobileNetV2 (mô hình thử nghiệm).
+   - **Mô phỏng suy giảm chất lượng ảnh trong bộ nhớ:** Ảnh mờ (**Blur**), thiếu sáng (**Low Light**) và nhiễu (**Noise**) mà không ghi đè ảnh gốc.
+   - **Tra cứu ý nghĩa & Pháp luật Giao thông Việt Nam:** Ánh xạ kiểm chứng đủ 43/43 lớp theo **Luật Trật tự, an toàn giao thông đường bộ `36/2024/QH15`** (sửa đổi bởi **Luật `118/2025/QH15`**), **`QCVN 41:2024/BGTVT`** (Thông tư `51/2024/TT-BGTVT`) và **Nghị định `168/2024/NĐ-CP`** (sửa đổi bởi **Nghị định `238/2026/NĐ-CP`**).
 
-This project demonstrates how a machine learning model can be integrated into a simple web application. Users upload an image of a traffic sign, and the app predicts the most likely traffic sign class using a pre-trained model.
+---
 
-The goal of this project is to practice model deployment, Streamlit app development, and basic machine learning application structure.
+## 2. Các tính năng chính
 
-## Features
+- **Tải ảnh và nhận diện nhanh:** Hỗ trợ tải lên ảnh biển báo (`.png`, `.jpg`, `.jpeg`), hiển thị kết quả dự đoán hàng đầu, bảng **Top 3 dự đoán** và thời gian xử lý.
+- **So sánh đa mô hình GTSRB43:** Chuyển đổi linh hoạt giữa **Deep CNN**, **HOG + LinearSVC** (hiển thị *decision score*, không bịa xác suất tin cậy giả) và **MobileNetV2 (Thử nghiệm)**, mỗi mô hình giữ đúng quy trình tiền xử lý riêng.
+- **Thử nghiệm suy giảm chất lượng ảnh:** Kéo thanh cường độ để mô phỏng **Blur / Low Light / Noise**, so sánh trực tiếp ảnh gốc và ảnh mô phỏng mà không làm thay đổi tệp gốc.
+- **Cảnh báo & Đối chiếu Luật Giao thông Việt Nam:** Hiển thị tên biển tiếng Việt, ý nghĩa, hành vi bị cấm/hạn chế, việc người lái xe cần làm, mã hiệu biển báo Việt Nam (nếu đã xác minh), phân loại rõ mức độ tương đương (**Tương đương trực tiếp** `36` lớp · **Tương đương một phần** `6` lớp · **Chưa xác minh tương đương** `1` lớp là lớp `30` — Cảnh báo băng/tuyết), kèm liên kết tới cổng văn bản pháp luật chính thức. **Không tự động suy diễn mức phạt tiền từ ảnh.**
 
-- Upload a traffic sign image
-- Run prediction using a trained Keras model
-- Display the predicted class
-- Use a CSV file for class-label mapping
-- Run locally or deploy on Streamlit Community Cloud
+---
 
-## Tech Stack
+## 3. Kết quả đánh giá thực nghiệm (GTSRB43)
 
-- **Python**
-- **Streamlit**
-- **TensorFlow / Keras**
-- **Pandas**
-- **CSV label mapping**
+Các tập đánh giá đều hoàn toàn độc lập (`0` trùng SHA-256 và `0` rò rỉ track giữa `train`, `validation`, `robustness` và `Official Test`):
 
-## Project Structure
+| Mô hình | Validation (`n=4,140`) Acc / F1-macro | Robustness sạch (`n=3,840`) Acc / F1-macro | Robustness TB 12 suy giảm (`n=3,840`) Acc / F1-macro | **Official Test (`n=12,630`) Acc / F1-macro** | Độ trễ 1 ảnh CPU (Median) | Vai trò |
+|---|---:|---:|---:|---:|---:|---|
+| **Deep CNN** (Phase 5) | `98.67%` / `98.20%` | `98.88%` / `98.32%` | `77.23%` / `76.48%` | **`97.09%` / `95.67%`** | `826.38 ms` *(batch `434.5 img/s`)* | **Mô hình mặc định** |
+| **HOG + LinearSVC** (Phase 4) | `92.03%` / `90.81%` | `90.73%` / `86.33%` | `65.99%` / `60.69%` | `92.86%` / `92.18%` | **`1.35 ms`** | Baseline ổn định, nhanh nhất trên CPU |
+| **MobileNetV2** (Phase 6) | `53.91%` / `44.89%` | `54.71%` / `44.01%` | `34.58%` / `25.73%` | `58.22%` / `47.41%` | `214.19 ms` | **Mô hình thử nghiệm** |
+
+---
+
+## 4. Công nghệ sử dụng
+
+- **Ngôn ngữ & Môi trường:** Python `3.12`
+- **Giao diện Web:** Streamlit
+- **Học sâu & Học máy:** TensorFlow / Keras, scikit-learn, scikit-image, joblib
+- **Xử lý ảnh & Dữ liệu:** Pillow (PIL), NumPy, Pandas, Matplotlib
+- **Kiểm thử tự động:** `unittest` (**46/46** bài kiểm thử vượt qua từ Phase 3 đến Phase 10)
+
+---
+
+## 5. Cấu trúc thư mục dự án
 
 ```text
 traffic-sign-recognition-app/
-├── app.py
-├── traffic_sign_model.keras
-├── labels.csv
-├── requirements.txt
-└── README.md
+├── app.py                              # Trang chính Streamlit (Legacy58 — 58 lớp, giao diện tiếng Việt)
+├── pages/
+│   └── 1_GTSRB43_DT10.py               # Trang đa mô hình GTSRB43 + mô phỏng + tra cứu Luật VN
+├── src/gtsrb43/                        # Mã nguồn lõi: tiền xử lý, mô hình, suy luận, độ bền, luật VN, đánh giá
+├── scripts/                            # Các kịch bản kiểm kê, khử rò rỉ, huấn luyện & đánh giá Phase 3–10
+├── tests/                              # 8 bộ kiểm thử tự động (46 tests PASS)
+├── models/gtsrb43/                     # Checkpoint đã đóng băng: hog_svm/, deep_cnn/, mobilenetv2/
+├── data/
+│   ├── gtsrb43/vietnamese_labels.json  # Dữ liệu ánh xạ 43 lớp biển báo & văn bản pháp luật Việt Nam
+│   ├── manifests/                      # Hồ sơ kiểm kê, kiểm chứng trùng lặp SHA-256
+│   └── processed/                      # Tệp chia tập chuẩn không rò rỉ (decontaminated split seed 42)
+├── reports/                            # Báo cáo Phase 3, biểu đồ EDA, kết quả Phase 4, 5, 6, 8, 10
+├── best_traffic_sign_model.keras       # Checkpoint Legacy58 (58 lớp)
+├── traffic_sign_model.keras            # Checkpoint Legacy58 gốc
+├── labels.csv                          # Bảng nhãn 58 lớp cho phân hệ Legacy58
+├── requirements.txt                    # Danh sách thư viện Python cần cài đặt
+├── PHASE2_PLAN.md ... PHASE10_FINAL_EVALUATION_REPORT.md
+├── FINAL_HANDOVER_CHECKLIST.md         # Bảng kiểm bàn giao dự án
+└── README.md                           # Tài liệu hướng dẫn này
 ```
 
-## Getting Started
+---
 
-### Prerequisites
+## 6. Hướng dẫn cài đặt và chạy cục bộ
 
-Make sure you have Python installed.
+### Yêu cầu hệ thống
+- Python `3.11` hoặc `3.12` (đã kiểm chứng trên Windows 11, Python `3.12.10`, chạy được hoàn toàn trên CPU).
 
-```bash
-python --version
-```
+### Bước 1: Tải mã nguồn và tạo môi trường ảo
 
-### Installation
-
-```bash
-git clone https://github.com/Al-Farhan-Seg/traffic-sign-recognition-app.git
-cd traffic-sign-recognition-app
+```powershell
+git clone https://github.com/tranthithanhvanbmt/D-n-Th-y-Th-ng.git
+cd D-n-Th-y-Th-ng
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Run Locally
+### Bước 2: Khởi chạy ứng dụng Streamlit
 
-```bash
+```powershell
 streamlit run app.py
 ```
 
-## Deployment
+Sau khi chạy, mở trình duyệt tại `http://localhost:8501`:
+- Trang mặc định là phân hệ **Nhận diện Biển báo Giao thông (Legacy58)**.
+- Chọn **GTSRB43 DT10** ở thanh điều hướng bên trái để sử dụng 3 mô hình GTSRB43, mô phỏng ảnh suy giảm và tra cứu luật giao thông Việt Nam.
 
-This app can be deployed on Streamlit Community Cloud.
+### Bước 3: Chạy bộ kiểm thử tự động (tùy chọn)
 
-1. Push the project to GitHub.
-2. Go to Streamlit Community Cloud.
-3. Create a new app from the GitHub repository.
-4. Set `app.py` as the entry point.
-5. Select Python 3.11 if TensorFlow dependency issues appear.
-6. Deploy the app.
+```powershell
+python -m unittest discover -s tests -p "test_*.py" -v
+```
 
-## What I Learned
+---
 
-- How to connect a trained machine learning model to a web interface
-- How to use Streamlit for quick ML app deployment
-- How to structure files for a small ML project
-- How class-label mappings work in image classification apps
+## 7. Tài liệu báo cáo theo từng giai đoạn
 
-## Future Improvements
+| Giai đoạn | Tài liệu báo cáo |
+|---|---|
+| Phase 1 — Phân tích hiện trạng | [PROJECT_ANALYSIS.md](./PROJECT_ANALYSIS.md) |
+| Phase 2 — Kế hoạch kỹ thuật | [PHASE2_PLAN.md](./PHASE2_PLAN.md) |
+| Phase 3 & 3.1 — Dữ liệu & Khử trùng lặp | [DATA_SOURCE_REVIEW.md](./reports/DATA_SOURCE_REVIEW.md) · [DATASET_REPORT.md](./reports/DATASET_REPORT.md) · [DUPLICATE_AUDIT_REPORT.md](./reports/DUPLICATE_AUDIT_REPORT.md) |
+| Phase 4 — Baseline HOG + LinearSVC | [PHASE4_HOG_SVM_REPORT.md](./PHASE4_HOG_SVM_REPORT.md) |
+| Phase 5 & 5.1 — Deep CNN & Audit | [PHASE5_DEEP_CNN_REPORT.md](./PHASE5_DEEP_CNN_REPORT.md) · [PHASE5_1_AUDIT_REPORT.md](./PHASE5_1_AUDIT_REPORT.md) |
+| Phase 6 — MobileNetV2 (Thử nghiệm) | [PHASE6_MOBILENETV2_REPORT.md](./PHASE6_MOBILENETV2_REPORT.md) |
+| Phase 7 — Tích hợp Streamlit | [PHASE7_STREAMLIT_REPORT.md](./PHASE7_STREAMLIT_REPORT.md) |
+| Phase 8 — Đánh giá độ bền (Robustness) | [PHASE8_ROBUSTNESS_REPORT.md](./PHASE8_ROBUSTNESS_REPORT.md) |
+| Phase 9 — Ánh xạ Luật Giao thông Việt Nam | [PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md](./PHASE9_VIETNAM_TRAFFIC_LAW_REPORT.md) |
+| Phase 10 — Đánh giá Official Test & Bàn giao | [PHASE10_FINAL_EVALUATION_REPORT.md](./PHASE10_FINAL_EVALUATION_REPORT.md) · [FINAL_HANDOVER_CHECKLIST.md](./FINAL_HANDOVER_CHECKLIST.md) |
 
-- [ ] Add confidence scores
-- [ ] Improve the UI design
-- [ ] Add sample test images
-- [ ] Add error handling for invalid uploads
-- [ ] Deploy a live version and link it here
+---
 
-## Author
+## 8. Lưu ý khoa học & Giới hạn hệ thống
 
-Built by [Farhan Segujja](https://github.com/Al-Farhan-Seg).
+- **Phạm vi phân loại ảnh:** Hệ thống thực hiện **phân loại một ảnh biển báo đã cắt**, chưa tích hợp bộ phát hiện vị trí biển báo trong khung hình toàn cảnh ngoài đường.
+- **Lưu ý Phase 5.1 (`RandomContrast`):** Checkpoint Deep CNN được huấn luyện với `RandomContrast.value_range=(0,255)` trên đầu vào đã chuẩn hóa `[0,1]`; quá trình suy luận tắt hoàn toàn augmentation (`training=False`) và đạt `97.09%` trên Official Test.
+- **MobileNetV2 chỉ mang tính thử nghiệm:** Độ chính xác thấp (`58.22%` Official Test) do giới hạn huấn luyện trên CPU ở độ phân giải `64×64`, chỉ dùng để đối chứng học thuật.
+- **Ảnh mô phỏng ≠ ảnh thực tế ngoài đường:** Các phép biến đổi Blur / Low Light / Noise chỉ mô phỏng toán học trong bộ nhớ, không thay thế điều kiện thực địa phức tạp.
+- **Tài liệu pháp luật chỉ mang tính tham khảo:** Thông tin pháp luật Việt Nam (kiểm tra hiệu lực ngày `2026-12-19`) không phải tư vấn pháp lý và không dùng để kết luận vi phạm hay xử phạt hành chính tự động.
 
-## DT10 — GTSRB data and citation
+---
 
-The original app and its 58-class model remain separate from the GTSRB 43-class dataset used for DT10 data analysis. Raw GTSRB images are kept locally under `data/raw/gtsrb/` and are not redistributed or committed to Git. The local sample-image grid is also excluded from Git.
+## 9. Nguồn dữ liệu GTSRB và Trích dẫn học thuật
 
-Dataset source: [GTSRB benchmark](https://benchmark.ini.rub.de/gtsrb_dataset.html) and its [official archive](https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html). The source statement supplied by the user, its verification limits, and the unconfirmed redistribution rights are documented in [DATA_SOURCE_REVIEW.md](./reports/DATA_SOURCE_REVIEW.md). No named license is assigned to the images.
+Ảnh gốc của bộ dữ liệu **GTSRB** (`data/raw/gtsrb/`) và lưới ảnh mẫu cục bộ (`reports/figures/gtsrb_sample_images.png`) được giữ trên máy cục bộ và **không phân phối lại trên GitHub** do chưa xác nhận giấy phép phân phối lại ảnh gốc (xem chi tiết tại [DATA_SOURCE_REVIEW.md](./reports/DATA_SOURCE_REVIEW.md)).
 
-Please cite: Johannes Stallkamp, Marc Schlipsing, Jan Salmen, and Christian Igel. “The German Traffic Sign Recognition Benchmark: A multi-class classification competition.” *IEEE International Joint Conference on Neural Networks*, pp. 1453–1460, 2011.
+- **Nguồn dữ liệu chính thức:** [Trang chuẩn GTSRB](https://benchmark.ini.rub.de/gtsrb_dataset.html) và [Kho lưu trữ chính thức](https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html).
+- **Trích dẫn bắt buộc:** Johannes Stallkamp, Marc Schlipsing, Jan Salmen, and Christian Igel. *"The German Traffic Sign Recognition Benchmark: A multi-class classification competition."* *IEEE International Joint Conference on Neural Networks (IJCNN)*, trang 1453–1460, 2011.
+- **Ghi nhận nền tảng mở rộng:** Khung ứng dụng Streamlit Legacy58 ban đầu được kế thừa từ mẫu mã nguồn mở `traffic-sign-recognition-app` và được **Nhóm 3 (Nguyễn Hùng Ái, Đỗ Lâm Nhật Bình, Trương Kỳ Gia Bảo)** phát triển mở rộng toàn diện thành hệ thống **DT10** từ Phase 1 đến Phase 10.

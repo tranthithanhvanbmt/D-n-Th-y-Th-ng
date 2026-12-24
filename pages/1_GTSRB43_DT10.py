@@ -87,8 +87,8 @@ def _prediction_rows(result: PredictionResult, mapping: dict[int, dict[str, Any]
         rows.append(
             {
                 "Hạng": rank,
-                "Class ID": item.class_id,
-                "Tên biển (VI)": record.get("vietnamese_name") or f"Chưa có dữ liệu cho class {item.class_id}",
+                "Mã lớp": item.class_id,
+                "Tên biển (VI)": record.get("vietnamese_name") or f"Chưa có dữ liệu cho lớp {item.class_id}",
                 "Điểm": score_text,
             }
         )
@@ -122,13 +122,13 @@ def _render_prediction(
                 use_container_width=True,
             )
     with detail_col:
-        st.metric("Class ID (GTSRB43)", result.class_id)
+        st.metric("Mã lớp GTSRB43", result.class_id)
         if result.score_type == "softmax_probability" and result.confidence is not None:
             st.metric("Độ tin cậy softmax", f"{result.confidence:.2%}")
         elif result.score_type == "decision_score":
             st.info("HOG-SVM không cung cấp xác suất hiệu chỉnh; không hiển thị confidence.")
         st.caption(f"Mô hình: {MODEL_DETAILS[result.model_id]['name']}")
-        st.caption(f"Thời gian nhận diện (preprocessing + model): {result.elapsed_seconds * 1000:.1f} ms")
+        st.caption(f"Thời gian nhận diện (tiền xử lý + mô hình): {result.elapsed_seconds * 1000:.1f} ms")
         st.subheader("Top 3 dự đoán")
         st.dataframe(_prediction_rows(result, mapping), hide_index=True, use_container_width=True)
 
@@ -232,19 +232,26 @@ def render_introduction() -> None:
         details = MODEL_DETAILS[model_id]
         with column:
             st.subheader(details["name"])
-            st.metric("Validation Accuracy", details["accuracy"])
-            st.metric("Validation F1-macro", details["f1"])
+            st.metric("Độ chính xác Validation", details["accuracy"])
+            st.metric("F1-macro (Validation)", details["f1"])
             st.caption(details["note"])
 
     st.subheader("Cách sử dụng")
     st.markdown(
         "1. Mở **Nhận diện** và tải ảnh cắt một biển báo.\n"
         "2. Chọn một trong ba mô hình; Deep CNN được chọn mặc định vì validation tốt nhất.\n"
-        "3. Bấm **Nhận diện biển báo** để xem tên mô tả, class ID, top-3 và thời gian xử lý."
+        "3. Bấm **Nhận diện biển báo** để xem tên mô tả, mã lớp, top 3 và thời gian xử lý."
     )
     st.caption(
         "Ánh xạ biển báo Việt Nam dựa trên QCVN 41:2024/BGTVT (Thông tư 51/2024/TT-BGTVT) và Luật 36/2024/QH15 (kiểm tra ngày 2026-12-19); "
         "phân biệt rõ tương đương trực tiếp, tương đương một phần và chưa xác minh. Không tự suy ra mức phạt từ ảnh."
+    )
+    st.subheader("Nhóm phát triển")
+    st.markdown(
+        "**Nhóm 3 — Dự án DT10:**\n"
+        "- Nguyễn Hùng Ái\n"
+        "- Đỗ Lâm Nhật Bình\n"
+        "- Trương Kỳ Gia Bảo"
     )
 
 

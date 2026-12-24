@@ -1,23 +1,23 @@
-# DUPLICATE AUDIT REPORT - PHASE 3.1 (GTSRB)
+# BÁO CÁO KIỂM TRA TRÙNG LẶP ẢNH (SHA-256) — PHASE 3.1 (GTSRB)
 
-Generated at (UTC): 2026-12-18T13:53:44.655465+00:00
+**Thời điểm tạo báo cáo ban đầu (UTC):** `2026-12-18T13:53:44.655465+00:00`
 
-## 1) Scope and constraints
+## 1) Phạm vi và ràng buộc
 
-- Audit SHA-256 duplicates between official train and official test.
-- Do not modify raw images and do not modify official test.
-- Keep legacy 58-class models unchanged.
-- Decontamination is split-level exclusion only (manifest/CSV), no raw-file deletion.
+- Kiểm tra trùng lặp mã băm SHA-256 giữa tập huấn luyện chính thức (`official train`) và tập kiểm thử chính thức (`official test`).
+- Không chỉnh sửa hoặc xóa ảnh gốc và không chỉnh sửa tập `official test`.
+- Giữ nguyên vẹn toàn bộ các mô hình Legacy 58 lớp.
+- Quá trình khử trùng lặp (decontamination) chỉ thực hiện loại trừ ở mức tệp phân chia (manifest/CSV), không xóa tệp ảnh gốc trên đĩa.
 
-## 2) Initial duplicate finding (before decontamination)
+## 2) Phát hiện trùng lặp ban đầu (trước khi khử rò rỉ)
 
-- Cross-source duplicate groups: **8**
-- Cross-source duplicate pairs (train-test): **8**
-- Cross-source duplicate images involved: **16**
+- Số nhóm trùng lặp xuyên tập: **8**
+- Số cặp trùng lặp xuyên tập (`train` – `test`): **8**
+- Tổng số ảnh liên quan: **16**
 
-## 3) Full list of duplicate SHA-256 groups
+## 3) Danh sách đầy đủ các nhóm trùng SHA-256
 
-| # | SHA-256 | Train image | Test image | Train class | Test class | Train track | Test track | Train bytes | Test bytes | Byte-identical | Original split |
+| # | SHA-256 | Ảnh tập Train | Ảnh tập Test | Lớp Train | Lớp Test | Track Train | Track Test | Kích thước Train (B) | Kích thước Test (B) | Giống nhau từng byte | Tập chia gốc |
 |---:|---|---|---|---:|---:|---:|---|---:|---:|---|---|
 | 1 | `022b0ac5d1cd5bd8247efd1d86a8bf25b82e860d439a18785cce049603e0b351` | `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00013.ppm` | `data/raw/gtsrb/GTSRB_Final_Test_Images/03546.ppm` | 14 | 14 | 23 | NA | 7510 | 7510 | True | train |
 | 2 | `09f1d99bd97749eb09b8610646a57546532803a13023fe794d279d1b946de1a2` | `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00006.ppm` | `data/raw/gtsrb/GTSRB_Final_Test_Images/04548.ppm` | 14 | 14 | 23 | NA | 5173 | 5173 | True | train |
@@ -28,21 +28,21 @@ Generated at (UTC): 2026-12-18T13:53:44.655465+00:00
 | 7 | `c881a282286dd2e5113764df66b9b3fd532a959ca3b0bba415ab08b5146047d1` | `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00019.ppm` | `data/raw/gtsrb/GTSRB_Final_Test_Images/00666.ppm` | 14 | 14 | 23 | NA | 11359 | 11359 | True | train |
 | 8 | `dee5810d840269237c8afbb246995ee5e391227af27565e3587b151815587ce6` | `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00007.ppm` | `data/raw/gtsrb/GTSRB_Final_Test_Images/09384.ppm` | 14 | 14 | 23 | NA | 5431 | 5431 | True | train |
 
-## 4) Verification results
+## 4) Kết quả xác minh
 
-- Byte-level identity for all listed pairs: **True**
-- Class ID match for all listed pairs: **True**
-- Duplicate train images appearing in multiple internal splits: **0**
-- Track metadata for official test: **NOT AVAILABLE** in provided official test inventory, so physical-track linkage train-test cannot be asserted beyond exact-byte duplicates.
+- Trùng khớp từng byte cho toàn bộ các cặp được liệt kê: **Đúng (True)**
+- Trùng khớp `Class ID` cho toàn bộ các cặp được liệt kê: **Đúng (True)**
+- Số ảnh trùng lặp xuất hiện ở nhiều tập chia nội bộ khác nhau: **0**
+- Metadata `track_id` của tập `official test`: **KHÔNG CÓ SẴN** trong hồ sơ tập kiểm thử chính thức được cung cấp, do đó không thể khẳng định liên kết track vật lý giữa train và test ngoài các ảnh trùng khớp từng byte.
 
-## 5) Decontamination action applied
+## 5) Hành động khử rò rỉ (Decontamination) đã áp dụng
 
-- Policy: exclude exact duplicate train images (SHA-256 overlap with official test) from internal development split CSV.
-- Raw images were not changed/deleted.
-- Official test images and GT were not changed.
-- Isolated train image count: **8**
+- Nguyên tắc: loại bỏ các ảnh train trùng chính xác (trùng mã băm SHA-256 với `official test`) khỏi tệp CSV phân chia phát triển nội bộ.
+- Không sửa đổi hay xóa bất kỳ ảnh gốc nào.
+- Không sửa đổi ảnh hay nhãn GT của `official test`.
+- Số lượng ảnh train đã cô lập: **8**
 
-Isolated train paths:
+Danh sách đường dẫn ảnh train đã cô lập:
 
 - `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00000.ppm`
 - `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00003.ppm`
@@ -53,34 +53,34 @@ Isolated train paths:
 - `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00016.ppm`
 - `data/raw/gtsrb/GTSRB_Final_Training_Images/00014/00023_00019.ppm`
 
-## 6) Re-check after decontamination
+## 6) Kiểm tra lại sau khi khử rò rỉ
 
-- SHA-256 overlap (internal split vs official test): **0**
-- Track leakage across train/validation/robustness: **0**
-- Samples assigned to multiple splits: **0**
-- Cross-split duplicate hashes (internal): **0**
+- Trùng SHA-256 giữa tập chia nội bộ và `official test`: **0**
+- Rò rỉ theo track xuyên qua `train / validation / robustness`: **0**
+- Số mẫu bị gán vào nhiều hơn một tập chia: **0**
+- Trùng mã băm xuyên tập nội bộ: **0**
 
-Split counts before vs after:
+Số lượng mẫu theo từng tập trước và sau khi khử rò rỉ:
 
-| Split | Before | After | Removed |
+| Tập chia (Split) | Trước | Sau | Đã loại |
 |---|---:|---:|---:|
 | robustness | 3840 | 3840 | 0 |
 | train | 31229 | 31221 | 8 |
 | validation | 4140 | 4140 | 0 |
 
-Class counts changed by decontamination:
+Lớp có số lượng thay đổi sau khi khử rò rỉ:
 
-| Class ID | Before | After | Removed |
+| Mã lớp (Class ID) | Trước | Sau | Đã loại |
 |---:|---:|---:|---:|
 | 14 | 780 | 772 | 8 |
 
-## 7) Files produced in this audit
+## 7) Các tệp sinh ra từ đợt kiểm tra này
 
-- `data/manifests/gtsrb_train_test_duplicate_pairs.csv` (duplicate_pairs_csv)
-- `data/processed/gtsrb43_track_split_seed42_decontaminated.csv` (decontaminated_split_csv)
-- `data/manifests/gtsrb_split_class_counts_before_after_decontamination.csv` (class_delta_csv)
-- `data/manifests/gtsrb_split_counts_before_after_decontamination.csv` (split_delta_csv)
+- `data/manifests/gtsrb_train_test_duplicate_pairs.csv` *(danh sách cặp trùng train–test)*
+- `data/processed/gtsrb43_track_split_seed42_decontaminated.csv` *(tệp chia tập đã khử rò rỉ)*
+- `data/manifests/gtsrb_split_class_counts_before_after_decontamination.csv` *(biến động số lượng theo lớp)*
+- `data/manifests/gtsrb_split_counts_before_after_decontamination.csv` *(biến động số lượng theo tập)*
 
-## 8) Open points
+## 8) Vấn đề tồn đọng
 
-- None in this audit scope.
+- Không có vấn đề tồn đọng trong phạm vi kiểm tra này.

@@ -1,28 +1,28 @@
-# DATASET REPORT - PHASE 3 + PHASE 3.1 (GTSRB)
+# BÁO CÁO DỮ LIỆU — PHASE 3 + PHASE 3.1 (GTSRB)
 
-Generated at (UTC): 2026-12-18T13:53:44.655465+00:00
+**Thời điểm tạo báo cáo ban đầu (UTC):** `2026-12-18T13:53:44.655465+00:00`
 
-## 1) Data source
+## 1) Nguồn dữ liệu
 
-- Official benchmark page: https://benchmark.ini.rub.de/gtsrb_dataset.html
-- Official archive page: https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html
-- Archive integrity manifest: `data/manifests/gtsrb_archives.json`
+- Trang benchmark chính thức: https://benchmark.ini.rub.de/gtsrb_dataset.html
+- Trang kho lưu trữ chính thức: https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html
+- Hồ sơ kiểm tra toàn vẹn tệp nén (SHA-256): `data/manifests/gtsrb_archives.json`
 
-## 2) Usage conditions applied in this project
+## 2) Điều kiện sử dụng áp dụng trong dự án
 
-- Usage scope: local academic research and experimentation for DT10, as confirmed by user.
-- Required citation: Stallkamp et al. (IJCNN 2011).
-- Raw image redistribution rights are NOT confirmed; raw images are excluded from Git.
-- Source review details: `reports/DATA_SOURCE_REVIEW.md`.
+- Phạm vi sử dụng: nghiên cứu học thuật và thực nghiệm cục bộ cho dự án DT10 theo xác nhận của người dùng.
+- Trích dẫn bắt buộc: Stallkamp et al. (IJCNN 2011).
+- Quyền phân phối lại ảnh gốc **CHƯA được xác nhận**; toàn bộ ảnh gốc được loại trừ khỏi Git.
+- Chi tiết rà soát nguồn dữ liệu: `reports/DATA_SOURCE_REVIEW.md`.
 
-## 3) Total images
+## 3) Tổng số lượng ảnh
 
-- Official training images detected: 39209
-- Official test images detected: 12630
+- Tổng số ảnh huấn luyện chính thức (official training) phát hiện được: **39.209**
+- Tổng số ảnh kiểm thử chính thức (official test) phát hiện được: **12.630**
 
-## 4) Images per class (43 classes, official training)
+## 4) Số lượng ảnh theo từng lớp (43 lớp, tập huấn luyện chính thức)
 
-| Class ID | Train Images |
+| Mã lớp (Class ID) | Số ảnh Train |
 |---:|---:|
 | 0 | 210 |
 | 1 | 2220 |
@@ -68,75 +68,75 @@ Generated at (UTC): 2026-12-18T13:53:44.655465+00:00
 | 41 | 240 |
 | 42 | 240 |
 
-## 5) Corrupted/unreadable images
+## 5) Kiểm tra ảnh hỏng / không đọc được
 
-- Training unreadable images: 0
-- Test unreadable images: 0
+- Số ảnh train không đọc được: **0**
+- Số ảnh test không đọc được: **0**
 
-## 6) Duplicate image check (SHA-256)
+## 6) Kiểm tra ảnh trùng lặp (SHA-256)
 
-- Duplicate groups total (all contexts): 8
-- Duplicate images total (all contexts): 16
-- Cross-source duplicate groups (train vs test): 8
-- Cross-source duplicate images (train + test combined): 16
-- Detailed audit and verification: `reports/DUPLICATE_AUDIT_REPORT.md`.
+- Tổng số nhóm trùng lặp (mọi ngữ cảnh): **8**
+- Tổng số ảnh trùng lặp (mọi ngữ cảnh): **16**
+- Số nhóm trùng lặp xuyên tập (train so với test): **8**
+- Số ảnh trùng lặp xuyên tập (tổng hợp train + test): **16**
+- Báo cáo kiểm tra và xác minh chi tiết: `reports/DUPLICATE_AUDIT_REPORT.md`.
 
-## 7) Size and aspect statistics
+## 7) Thống kê kích thước và tỷ lệ khung hình
 
-- Training width range: 25 .. 243
-- Training height range: 25 .. 225
-- Test width range: 25 .. 266
-- Test height range: 25 .. 232
+- Khoảng chiều rộng tập train: `25 .. 243` px
+- Khoảng chiều cao tập train: `25 .. 225` px
+- Khoảng chiều rộng tập test: `25 .. 266` px
+- Khoảng chiều cao tập test: `25 .. 232` px
 
-## 8) Label and annotation validation
+## 8) Xác thực nhãn và tệp chú thích (annotation)
 
-- Missing annotation CSV files in training classes: 0
-- Missing training images referenced by CSV: 0
-- Unlabeled training images: 0
-- Training class-id mismatches: 0
-- Training shape mismatches: 0
-- Missing test images referenced by GT file: 0
-- Unlabeled test images: 0
-- Test shape mismatches: 0
+- Số tệp CSV chú thích bị thiếu trong các lớp train: **0**
+- Số ảnh train bị thiếu so với tham chiếu trong CSV: **0**
+- Số ảnh train không có nhãn: **0**
+- Số sai lệch `class_id` trong tập train: **0**
+- Số sai lệch kích thước ảnh trong tập train: **0**
+- Số ảnh test bị thiếu so với tệp GT chính thức: **0**
+- Số ảnh test không có nhãn: **0**
+- Số sai lệch kích thước ảnh trong tập test: **0**
 
-## 9) Track ID and leakage checks
+## 9) Kiểm tra mã track (Track ID) và chống rò rỉ dữ liệu
 
-- Track parsing failures in training filenames: 0
-- Track groups used for splitting: 1307
-- Leakage by track across internal splits (original split): 0
-- Cross-split duplicate hashes (original split): 0
-- Official test does not provide reliable track_id metadata for physical-track grouping.
+- Số lỗi phân tích `track_id` từ tên tệp train: **0**
+- Tổng số nhóm track dùng để chia tập: **1.307**
+- Số rò rỉ theo track xuyên qua các tập nội bộ (bản chia gốc): **0**
+- Số mã băm SHA-256 trùng nhau xuyên tập nội bộ (bản chia gốc): **0**
+- Tập Official Test không cung cấp metadata `track_id` đáng tin cậy để gom nhóm theo track vật lý.
 
-## 10) Internal split for development
+## 10) Phân chia nội bộ phục vụ phát triển mô hình
 
-- Original split file: `data/processed/gtsrb43_track_split_seed42.csv`
-  - Train: 31229
-  - Validation: 4140
-  - Robustness: 3840
-- Decontaminated split file (Phase 3.1): `data/processed/gtsrb43_track_split_seed42_decontaminated.csv`
-  - Train: 31221
-  - Validation: 4140
-  - Robustness: 3840
-  - Removed from train due to test-overlap hashes: 8
+- Tệp phân chia gốc: `data/processed/gtsrb43_track_split_seed42.csv`
+  - Train: **31.229**
+  - Validation: **4.140**
+  - Robustness: **3.840**
+- Tệp phân chia đã khử rò rỉ (Phase 3.1): `data/processed/gtsrb43_track_split_seed42_decontaminated.csv`
+  - Train: **31.221**
+  - Validation: **4.140**
+  - Robustness: **3.840**
+  - Số ảnh đã loại khỏi train do trùng mã băm với Official Test: **8**
 
-## 11) Official test status
+## 11) Trạng thái tập Official Test
 
-- Official test remains separate and is not included in train/validation/robustness split.
-- Official test files were not edited during audit/decontamination.
+- Tập Official Test được giữ tách biệt hoàn toàn và không đưa vào tệp chia `train / validation / robustness`.
+- Không chỉnh sửa bất kỳ tệp nào của Official Test trong quá trình kiểm tra và khử trùng lặp.
 
-## 12) EDA figures
+## 12) Biểu đồ phân tích khám phá dữ liệu (EDA)
 
-- Class distribution: `reports/figures/gtsrb_class_distribution.png`
-- Size distribution (width): `reports/figures/gtsrb_width_distribution.png`
-- Size distribution (height): `reports/figures/gtsrb_height_distribution.png`
-- Aspect ratio distribution: `reports/figures/gtsrb_aspect_ratio_distribution.png`
-- Split distribution: `reports/figures/gtsrb_split_distribution.png`
-- 43-class sample grid: `reports/figures/gtsrb_sample_images.png`
+- Phân bố lớp: `reports/figures/gtsrb_class_distribution.png`
+- Phân bố chiều rộng: `reports/figures/gtsrb_width_distribution.png`
+- Phân bố chiều cao: `reports/figures/gtsrb_height_distribution.png`
+- Phân bố tỷ lệ khung hình: `reports/figures/gtsrb_aspect_ratio_distribution.png`
+- Phân bố các tập chia (split): `reports/figures/gtsrb_split_distribution.png`
+- Lưới ảnh mẫu 43 lớp (giữ cục bộ, không đẩy lên Git): `reports/figures/gtsrb_sample_images.png`
 
-## 13) Open issues
+## 13) Vấn đề tồn đọng
 
-- None in current Phase 3 / 3.1 scope.
+- Không có vấn đề tồn đọng trong phạm vi Phase 3 / Phase 3.1.
 
-## 14) Readiness for Phase 4 (HOG + LinearSVC)
+## 14) Mức độ sẵn sàng cho Phase 4 (HOG + LinearSVC)
 
-- READY: decontaminated split is available and train-official-test SHA overlap is 0 for internal development split.
+- **SẴN SÀNG:** Tệp phân chia đã khử rò rỉ sẵn sàng sử dụng và độ trùng lặp SHA-256 giữa tập phát triển nội bộ với Official Test bằng **0**.
