@@ -145,3 +145,22 @@ python -m unittest discover -s tests -p "test_*.py" -v
 - **Nguồn dữ liệu chính thức:** [Trang chuẩn GTSRB](https://benchmark.ini.rub.de/gtsrb_dataset.html) và [Kho lưu trữ chính thức](https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html).
 - **Trích dẫn bắt buộc:** Johannes Stallkamp, Marc Schlipsing, Jan Salmen, and Christian Igel. *"The German Traffic Sign Recognition Benchmark: A multi-class classification competition."* *IEEE International Joint Conference on Neural Networks (IJCNN)*, trang 1453–1460, 2011.
 - **Ghi nhận nền tảng mở rộng:** Khung ứng dụng Streamlit Legacy58 ban đầu được kế thừa từ mẫu mã nguồn mở `traffic-sign-recognition-app` và được **Nhóm 3 (Nguyễn Hùng Ái, Đỗ Lâm Nhật Bình, Trương Kỳ Gia Bảo)** phát triển mở rộng toàn diện thành hệ thống **DT10** từ Phase 1 đến Phase 10.
+
+---
+
+## 10. Giải thích thuật ngữ và từ viết tắt
+
+| Viết tắt | Tên đầy đủ | Ý nghĩa ngắn gọn trong dự án |
+|---|---|---|
+| **DT10** | Đề tài 10 | Hệ thống Nhận diện Biển báo Giao thông & Cảnh báo Luật. |
+| **GTSRB / GTSRB43** | *German Traffic Sign Recognition Benchmark* | Bộ dữ liệu chuẩn biển báo giao thông Đức gồm 43 lớp (`0–42`). |
+| **Legacy58** | Hệ thống cũ 58 lớp | Phân hệ ứng dụng gốc (`app.py`, 58 lớp), tách biệt hoàn toàn với GTSRB43. |
+| **EDA / GT / ROI** | *Exploratory Data Analysis* / *Ground Truth* / *Region of Interest* | Phân tích khám phá dữ liệu / Nhãn chuẩn đối chiếu / Vùng tọa độ biển báo. |
+| **SHA-256** | *Secure Hash Algorithm 256-bit* | Mã băm kiểm tra toàn vẹn tệp và phát hiện ảnh trùng lặp từng byte. |
+| **HOG / LinearSVC** | *Histogram of Oriented Gradients* / *Linear Support Vector Classification* | Đặc trưng hướng cạnh kết hợp bộ phân loại SVM tuyến tính (Phase 4). |
+| **Deep CNN** | *Deep Convolutional Neural Network* | Mạng nơ-ron tích chập sâu — mô hình nhận diện mặc định của dự án (Phase 5). |
+| **MobileNetV2** | *Mobile Network v2* | Mạng CNN nhẹ dùng để thử nghiệm học chuyển giao (Phase 6 — Thử nghiệm). |
+| **Acc / P / R / F1** | *Accuracy* / *Precision* / *Recall* / *F1-score* | Các chỉ số đánh giá độ chính xác, độ phủ và điểm cân bằng (`macro` / `weighted`). |
+| **CM / E2E / p95** | *Confusion Matrix* / *End-to-End* / Phân vị 95% | Ma trận nhầm lẫn `43×43` / Tổng thời gian xử lý trọn gói / Ngưỡng độ trễ 95%. |
+| **QCVN / QH15 / NĐ-CP / TT-BGTVT** | Quy chuẩn kỹ thuật quốc gia / Quốc hội XV / Nghị định Chính phủ / Thông tư Bộ GTVT | Hệ thống văn bản pháp luật Việt Nam được đối chiếu (`QCVN 41:2024/BGTVT`, Luật `36/2024/QH15`, Luật `118/2025/QH15`, Nghị định `168/2024/NĐ-CP`, Nghị định `238/2026/NĐ-CP`). |
+| **P. / DP. / W. / R. / I.** | Nhóm mã biển báo Việt Nam | Biển cấm (`P.`), hết cấm (`DP.`), nguy hiểm (`W.`), hiệu lệnh (`R.`) và chỉ dẫn (`I.`). |

@@ -126,3 +126,10 @@ Toàn bộ 9 tệp checkpoint/metadata yêu cầu ở Mục 5 cùng `app.py` và
 1. **Tệp báo cáo `GITHUB_UPLOAD_REPORT.md`:** Được tạo *sau* khi push hoàn tất để ghi nhận đúng commit hash `5e14591` và kết quả `git ls-remote`, nên hiện đang là tệp mới chưa commit trong thư mục cục bộ. Nếu bạn muốn đưa cả tệp báo cáo này lên GitHub, có thể thực hiện thêm một commit nhỏ chỉ chứa `GITHUB_UPLOAD_REPORT.md`.
 2. **Tên thư mục báo cáo Phase 4–6 thực tế:** Cấu trúc dự án lưu kết quả Phase 4, 5, 6 tại `reports/phase4/`, `reports/phase5/`, `reports/phase6/` (và báo cáo Phase 3/3.1 tại `reports/DATASET_REPORT.md`, `reports/DATA_SOURCE_REVIEW.md`, `reports/DUPLICATE_AUDIT_REPORT.md`) — toàn bộ đã được upload nguyên cấu trúc để không phá vỡ đường dẫn tham chiếu trong code và test.
 3. **Tái chạy huấn luyện/đánh giá từ ảnh gốc sau khi clone:** Vì `data/raw/gtsrb/` (`51,889` tệp) được loại trừ đúng quy định, máy mới khi clone repository về có thể chạy ngay giao diện Streamlit (`streamlit run app.py`) với đầy đủ 4 mô hình (Legacy58 + 3 mô hình GTSRB43), còn nếu muốn chạy lại script huấn luyện/đánh giá trên ảnh gốc thì cần tải lại bộ GTSRB từ nguồn chính thức ghi trong `reports/DATA_SOURCE_REVIEW.md`.
+
+---
+
+## 9. Lịch sử đồng bộ bổ sung sau bàn giao (Nhóm 3)
+
+- **`a6ca2cd4b099fdeb7fe4d9805206facef385e6a6`** (`2026-12-24`) — `Đỗ Lâm Nhật Bình`: đồng bộ lên GitHub 6 tệp Việt hóa giao diện/tài liệu (`app.py`, `pages/1_GTSRB43_DT10.py`, `README.md`, `reports/DATASET_REPORT.md`, `reports/DUPLICATE_AUDIT_REPORT.md`) và `GITHUB_UPLOAD_REPORT.md`.
+- **Cập nhật tiếp nối (`2026-12-24`)** — `Trương Kỳ Gia Bảo <suliv6546@gmail.com>`: bổ sung Mục 10 (*Giải thích thuật ngữ và từ viết tắt*) vào `README.md` và cập nhật lịch sử đồng bộ tại `GITHUB_UPLOAD_REPORT.md` mà không thay đổi mã nguồn, checkpoint, manifest hay dữ liệu gốc.
